@@ -1,6 +1,6 @@
 # AamchiParking
 
-**[🚀 Live Demo: AamchiParking](https://vercel.app)**
+**[🚀 Live Demo: AamchiParking](https://aamchiparking.vercel.app/)**
 
 Side-lane parking discovery and occupancy management platform for Nagpur, Maharashtra.
 
