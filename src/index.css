@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg: #F5F5F0;
+    --surface: #FFFFFF;
+    --primary: #263A32;
+    --muted-green: #638875;
+    --soft-sage: #E7EAE4;
+    --sand: #B99B72;
+    --text-main: #303B39;
+    --border-subtle: #DCE1D8;
+  }
+
+  .dark {
+    --bg: #111614;
+    --surface: #1A211E;
+    --primary: #638875;
+    --muted-green: #7BA18E;
+    --soft-sage: #232D28;
+    --sand: #C8AB82;
+    --text-main: #E6EBE8;
+    --border-subtle: #2C3832;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-main);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', 'Inter', sans-serif;
+  }
+}
+
+.leaflet-container {
+  font-family: 'Inter', sans-serif;
+  z-index: 1;
+}
