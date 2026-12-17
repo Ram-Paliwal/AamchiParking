@@ -1,5 +1,7 @@
 # AamchiParking
 
+[![Live Demo](https://shields.io)](https://aamchiparking.vercel.app/)
+
 Side-lane parking discovery and occupancy management platform for Nagpur, Maharashtra.
 
 Built to help drivers find available, NMC-approved side-lane parking near busy commercial areas (Sadar, Sitabuldi, Dharampeth, Civil Lines) instead of crowding main roads.
