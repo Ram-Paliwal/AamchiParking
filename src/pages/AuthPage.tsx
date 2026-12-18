@@ -6,7 +6,7 @@ import { DemoBanner, LanguageSwitcher, ThemeToggle } from '@/components/ui/Contr
 import { supabase } from '@/lib/supabase';
 
 export function AuthPage() {
-  const { signInWithEmail, signUpDriver, signInDemoRole, isDemoMode } = useAuth();
+  const { signInWithEmail, signUpDriver, signInDemoRole } = useAuth();
   const navigate = useNavigate();
 
   const [mode, setMode] = useState<'login' | 'register' | 'reset'>('login');
@@ -178,43 +178,41 @@ export function AuthPage() {
             </div>
           </div>
 
-          {isDemoMode && (
-            <div className="rounded-2xl border border-[var(--sand)]/50 bg-[var(--surface)] p-5 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[var(--sand)] uppercase tracking-wider">
-                <Shield className="h-4 w-4" />
-                <span>Demo Mode Quick Access (Simulated)</span>
-              </div>
-              <p className="text-xs text-[var(--text-main)]/75">
-                Supabase credentials are not configured. Explore any role with simulated Nagpur data:
-              </p>
-              <div className="grid grid-cols-3 gap-2">
-                <button
-                  type="button"
-                  onClick={() => handleDemoLogin('driver')}
-                  className="flex flex-col items-center gap-1.5 p-3 rounded-xl border border-[var(--border-subtle)] hover:bg-[var(--soft-sage)] text-xs font-medium cursor-pointer"
-                >
-                  <Car className="h-4 w-4 text-[var(--primary)]" />
-                  <span>Driver</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleDemoLogin('attendant')}
-                  className="flex flex-col items-center gap-1.5 p-3 rounded-xl border border-[var(--border-subtle)] hover:bg-[var(--soft-sage)] text-xs font-medium cursor-pointer"
-                >
-                  <UserCheck className="h-4 w-4 text-[var(--primary)]" />
-                  <span>Attendant</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleDemoLogin('admin')}
-                  className="flex flex-col items-center gap-1.5 p-3 rounded-xl border border-[var(--border-subtle)] hover:bg-[var(--soft-sage)] text-xs font-medium cursor-pointer"
-                >
-                  <Building2 className="h-4 w-4 text-[var(--primary)]" />
-                  <span>NMC Admin</span>
-                </button>
-              </div>
+          <div className="rounded-2xl border border-[var(--sand)]/50 bg-[var(--surface)] p-5 space-y-3">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--sand)] uppercase tracking-wider">
+              <Shield className="h-4 w-4" />
+              <span>Quick Demo Access (Instant Workflow)</span>
             </div>
-          )}
+            <p className="text-xs text-[var(--text-main)]/75">
+              Skip email sign-up and explore any role immediately with simulated Nagpur data:
+            </p>
+            <div className="grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                onClick={() => handleDemoLogin('driver')}
+                className="flex flex-col items-center gap-1.5 p-3 rounded-xl border border-[var(--border-subtle)] hover:bg-[var(--soft-sage)] text-xs font-medium cursor-pointer"
+              >
+                <Car className="h-4 w-4 text-[var(--primary)]" />
+                <span>Driver</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleDemoLogin('attendant')}
+                className="flex flex-col items-center gap-1.5 p-3 rounded-xl border border-[var(--border-subtle)] hover:bg-[var(--soft-sage)] text-xs font-medium cursor-pointer"
+              >
+                <UserCheck className="h-4 w-4 text-[var(--primary)]" />
+                <span>Attendant</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleDemoLogin('admin')}
+                className="flex flex-col items-center gap-1.5 p-3 rounded-xl border border-[var(--border-subtle)] hover:bg-[var(--soft-sage)] text-xs font-medium cursor-pointer"
+              >
+                <Building2 className="h-4 w-4 text-[var(--primary)]" />
+                <span>NMC Admin</span>
+              </button>
+            </div>
+          </div>
         </div>
       </main>
     </div>

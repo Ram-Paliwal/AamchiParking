@@ -91,12 +91,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const signOut = async () => {
-    if (isDemoMode) {
-      localStorage.removeItem('aamchi_demo_role');
-      setProfile(null);
-      return;
+    localStorage.removeItem('aamchi_demo_role');
+    if (!isDemoMode && supabase) {
+      await supabase.auth.signOut();
     }
-    await supabase!.auth.signOut();
     setProfile(null);
   };
 
